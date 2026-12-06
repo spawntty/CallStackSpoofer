@@ -160,16 +160,24 @@ PVOID CallStackSpoof(UINT64 pTargetFunction, DWORD dwNumberOfArgs, ...) {
 	else
 		sStackInfo.dwNumberOfArguments = dwNumberOfArgs;
 
-	sStackInfo.pArgs = malloc(8 * sStackInfo.dwNumberOfArguments);
+	UINT64 *args = calloc(
+		(size_t)sStackInfo.dwNumberOfArguments,
+		sizeof(*args)
+	);
+
+	if (args == NULL)
+		return NULL;
+
+	sStackInfo.pArgs = args;
 
 	va_start(va_args, dwNumberOfArgs);
-	for (int i = 0; i < dwNumberOfArgs; i++) {
-
-		(&sStackInfo.pArgs)[i] = va_arg(va_args, UINT64);
-
-	}
+	for(DWORD i = 0; i < dwNumberOfArgs; i++)
+		args[i] = va_arg(va_args, UINT64);
 	va_end(va_args);
-	return Spoof(&sStackInfo);
 
+	PVOID result = Spoof(&sStackInfo);
+	free(args);
+	
+	return result;
 }
 
