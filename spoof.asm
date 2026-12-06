@@ -65,22 +65,26 @@ Spoof PROC
 
 	; Configuring first 4 arguments in the registers
 
-	lea r10, [r13].STACK_INFO.pArgs
+	mov r10, [r13].STACK_INFO.pArgs
 	mov rcx, [r10]
 	mov rdx, [r10 + 8]
-	mov r8, [r10 + 16]
-	mov r9, [r10 + 24]
+	mov r8,  [r10 + 16]
+	mov r9,  [r10 + 24]
 
-	mov rbp,  [r13].STACK_INFO.dwNumberOfArguments
-	sub rbp, 4
+	mov rbp, 4
 
 	; Looping to Configure Additional Arguments on the Stack
 loop_start:
-	cmp rbp, 0
-	jle setup_rbx
+	cmp rbp, [r13].STACK_INFO.dwNumberOfArgs
+	jae setup_rbx
+
+	; Read args[rbp]
 	mov r11, [r10 + rbp*8]
-	mov [rsp + 40 + rbp*8], r11
-	dec rbp
+
+	; Write this argument into its stack slot
+	mov [rsp + 8 + rbp*8], r11
+
+	inc rbp
 	jmp loop_start
 
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
