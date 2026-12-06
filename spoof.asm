@@ -19,9 +19,9 @@ STACK_INFO ENDS
 
 Spoof PROC
 	
-	; Extract return address to R11
 	pop r11														; Top of the stack will have return address of the Function which has called this Spoof Function
 																; When this Spoof function completes execution, we can use this value to resume the normal execution flow
+	
 	; Preserve the caller's nonvolatile registers
 	push rbx
 	push rbp
@@ -46,7 +46,7 @@ Spoof PROC
 
 	; Creating The Second Thread Initialising Frame
 
-	mov r10, [r13].STACK_INFO.dwBaseThreadInitThunkSize		; Size of BaseThreadInitThunk
+	mov r10, [r13].STACK_INFO.dwBaseThreadInitThunkSize			; Size of BaseThreadInitThunk
 	sub rsp, r10
 	mov r10, [r13].STACK_INFO.pBaseThreadInitThunk
 	push r10													; Pusing the Return Address to BaseThreadInitThunk

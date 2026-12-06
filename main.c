@@ -4,10 +4,12 @@
 
 int main() {
 
+	// Get pointer to User32.MessageBoxA
 	HMODULE pUser32 = LoadLibraryA("User32");
 	UINT64 pMessageBoxA = GetProcAddress(pUser32, "MessageBoxA");
 
 	for (int i = 0; i < 5; i ++)
+		// Call CallStackSpoof with MessageBoxA pointer. 4 is the count of argument passed to MessageBoxA
 		CallStackSpoof(
 			pMessageBoxA, 
 			4, 
