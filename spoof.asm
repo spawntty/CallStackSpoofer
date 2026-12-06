@@ -75,7 +75,7 @@ Spoof PROC
 
 	; Looping to Configure Additional Arguments on the Stack
 loop_start:
-	cmp rbp, [r13].STACK_INFO.dwNumberOfArgs
+	cmp rbp, [r13].STACK_INFO.dwNumberOfArguments
 	jae setup_rbx
 
 	; Read args[rbp]
