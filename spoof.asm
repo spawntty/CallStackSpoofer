@@ -1,19 +1,19 @@
 .code
 
 STACK_INFO STRUCT
-	pRtlUserThreadStart_RetAddr		DQ 1
-	dwRtlUserThreadStart_Size		DQ 1
+	pRtlUserThreadStart			DQ 1
+	dwRtlUserThreadStartSize	DQ 1
 
-	pBaseThreadInitThunk_RedAddr	DQ 1
-	dwBaseThreadInitThunk_Size		DQ 1
+	pBaseThreadInitThunk		DQ 1
+	dwBaseThreadInitThunkSize	DQ 1
 
-	pGadgetAddr						DQ 1
-	dwGadget_Size					DQ 1
+	pGadgetAddress				DQ 1
+	dwGadgetSize				DQ 1
 
-	pTargetFunction					DQ 1
-	pRbx							DQ 1
-	dwNumberOfArgs					DQ 1
-	pArgs							DQ 1
+	pTargetFunction				DQ 1
+	pRbx						DQ 1
+	dwNumberOfArguments			DQ 1
+	pArgs						DQ 1
 STACK_INFO ENDS
 
 
@@ -32,23 +32,23 @@ Spoof PROC
 
 	; Creating The First Thread Initialising Frame
 
-	mov r10, [r13].STACK_INFO.dwRtlUserThreadStart_Size			; Size of RtlUserThreadStart
+	mov r10, [r13].STACK_INFO.dwRtlUserThreadStartSize			; Size of RtlUserThreadStart
 	sub rsp, r10
-	mov r10, [r13].STACK_INFO.pRtlUserThreadStart_RetAddr
+	mov r10, [r13].STACK_INFO.pRtlUserThreadStart
 	push r10													; Pusing the Return Address to RtlUserThreadStart
 
 	; Creating The Second Thread Initialising Frame
 
-	mov r10, [r13].STACK_INFO.dwBaseThreadInitThunk_Size		; Size of BaseThreadInitThunk
+	mov r10, [r13].STACK_INFO.dwBaseThreadInitThunkSize		; Size of BaseThreadInitThunk
 	sub rsp, r10
-	mov r10, [r13].STACK_INFO.pBaseThreadInitThunk_RedAddr
+	mov r10, [r13].STACK_INFO.pBaseThreadInitThunk
 	push r10													; Pusing the Return Address to BaseThreadInitThunk
 
 	; Creating the Gadget's Frame
 
-	mov r10, [r13].STACK_INFO.dwGadget_Size						; Size of Gadget's Frame
+	mov r10, [r13].STACK_INFO.dwGadgetSize						; Size of Gadget's Frame
 	sub rsp, r10
-	mov r10, [r13].STACK_INFO.pGadgetAddr	
+	mov r10, [r13].STACK_INFO.pGadgetAddress	
 	push r10													; Pushing the Return Address to Gadget's Address
 
 
@@ -64,7 +64,7 @@ Spoof PROC
 	mov r8, [r10 + 16]
 	mov r9, [r10 + 24]
 
-	mov rbp,  [r13].STACK_INFO.dwNumberOfArgs
+	mov rbp,  [r13].STACK_INFO.dwNumberOfArguments
 	sub rbp, 4
 
 	; Looping to Configure Additional Arguments on the Stack
@@ -106,13 +106,13 @@ setup_rbx:
 restore:
 	add rsp, 24													; Reversing the effect of Pushing 3 return addresses
 
-	mov r10, [r13].STACK_INFO.dwRtlUserThreadStart_Size
+	mov r10, [r13].STACK_INFO.dwRtlUserThreadStartSize
 	add rsp, r10
 
-	mov r10, [r13].STACK_INFO.dwBaseThreadInitThunk_Size
+	mov r10, [r13].STACK_INFO.dwBaseThreadInitThunkSize
 	add rsp, r10
 
-	mov r10, [r13].STACK_INFO.dwGadget_Size
+	mov r10, [r13].STACK_INFO.dwGadgetSize
 	add rsp, r10
 
 	jmp r15

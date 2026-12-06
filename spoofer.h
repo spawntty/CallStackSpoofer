@@ -150,7 +150,7 @@ PVOID CallStackSpoof(UINT64 pTargetFunction, DWORD dwNumberOfArgs, ...) {
 	sStackInfo.pRtlUserThreadStart = pRtlUserThreadStart + 0x21;
 	sStackInfo.dwRtlUserThreadStartSize = RetStackSize(pNtdll, pRtlUserThreadStart);
 	sStackInfo.pBaseThreadInitThunk = pBaseThreadInitThunk + 0x14;
-	sStackInfo.dwBaseThreadInitThunk = RetStackSize(pKernel32, pBaseThreadInitThunk);
+	sStackInfo.dwBaseThreadInitThunkSize = RetStackSize(pKernel32, pBaseThreadInitThunk);
 	sStackInfo.pTargetFunction = pTargetFunction;
 
 	if (dwNumberOfArgs <= 4)

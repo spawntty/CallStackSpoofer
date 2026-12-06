@@ -47,13 +47,13 @@ typedef struct _STACK_INFO {
 	UINT64 dwRtlUserThreadStartSize;
 
 	UINT64 pBaseThreadInitThunk;
-	UINT64 dwBaseThreadInitThunk;
+	UINT64 dwBaseThreadInitThunkSize;
 
 	UINT64 pGadgetAddress;
 	UINT64 dwGadgetSize;
 
 	UINT64 pTargetFunction;
+	UINT64 pRbx;
 	UINT64 dwNumberOfArguments;
-	UINT64 pEbx;
 	PVOID pArgs;
 }STACK_INFO, * PSTACK_INFO;
