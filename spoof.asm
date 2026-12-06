@@ -19,10 +19,17 @@ STACK_INFO ENDS
 
 Spoof PROC
 	
-	pop r15														; Top of the stack will have return address of the Function which has called this Spoof Function
+	; Extract return address to R11
+	pop r11														; Top of the stack will have return address of the Function which has called this Spoof Function
 																; When this Spoof function completes execution, we can use this value to resume the normal execution flow
+	; Preserve the caller's nonvolatile registers
+	push rbx
+	push rbp
+	push r13
+	push r15
 
-	mov r13, rcx												; r13 now point to STACK_INFO struct
+	mov r15, r11												; r15 now point to the original return address
+	mov r13, rcx												; r13 now point to STACK_INFO struct												
 
 	;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 	;			Creating Synthetic Frames
@@ -114,8 +121,16 @@ restore:
 
 	mov r10, [r13].STACK_INFO.dwGadgetSize
 	add rsp, r10
+	
+	mov r11, r15
 
-	jmp r15
+	; RSP now points to the previously saved non-volatile registries
+	pop r15
+	pop r13
+	pop rbp
+	pop rbx
+
+	jmp r11
 
 Spoof ENDP
 end
